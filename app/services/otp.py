@@ -20,9 +20,10 @@ async def generate_and_send_otp(email: str, redis: Redis):
     
     # In a full production environment, you would use aiosmtplib here.
     # For now, we will print it to the terminal so we can test it!
+    # Use ASCII-only labels so Windows terminals (cp1252) don't crash on the emoji.
     print(f"\n{'='*40}")
-    print(f"📧 EMAIL MOCK: Sending OTP to {email}")
-    print(f"🔑 Your Driver Verification Code is: {otp_code}")
+    print(f"[EMAIL MOCK] Sending OTP to {email}")
+    print(f"[Driver Verification Code]: {otp_code}")
     print(f"{'='*40}\n")
     
     return True

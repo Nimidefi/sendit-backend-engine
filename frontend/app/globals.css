@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------------
+   SendIT theme — UI/UX Pro Max logistics palette
+   Blue (#2563EB) primary + Orange (#EA580C) accent on a very light blue (#EFF6FF).
+   Editing these tokens re-themes every shadcn component automatically.
+   ---------------------------------------------------------------------- */
+@layer base {
+  :root {
+    /* Surfaces */
+    --background: 214 100% 97%;        /* #EFF6FF — page background */
+    --foreground: 222 47% 11%;         /* #0F172A — primary text (slate-900) */
+    --card: 0 0% 100%;                 /* #FFFFFF */
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Primary: blue (#2563EB) */
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Accent: orange (#EA580C) — used for callouts, status highlights */
+    --accent: 21 90% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Neutrals */
+    --secondary: 210 40% 96%;          /* slate-100 */
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;   /* #64748B — secondary text */
+    --border: 214 32% 91%;             /* slate-200/300 blend */
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+
+    /* Status colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Radii — Stitch uses 0.75rem (xl) throughout */
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * { border-color: hsl(var(--border)); }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings: "rlig" 1, "calt" 1;
+    font-family: var(--font-sans), system-ui, sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display), system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Leaflet base styles imported in the tracking map component. */

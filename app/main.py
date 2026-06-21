@@ -3,8 +3,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.api.auth import router as auth_router
-from app.api.order import router as order_router  
-from app.api.tracking import router as tracking_router # <-- ADD THIS
+from app.api.order import router as order_router
+from app.api.tracking import router as tracking_router
+from app.api.admin import router as admin_router
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -23,8 +24,9 @@ app.add_middleware(
 
 # Attach our routers
 app.include_router(auth_router)
-app.include_router(order_router)  
-app.include_router(tracking_router) # <-- ADD THIS
+app.include_router(order_router)
+app.include_router(tracking_router)
+app.include_router(admin_router)
 
 
 @app.get("/")

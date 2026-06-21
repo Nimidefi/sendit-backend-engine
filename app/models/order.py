@@ -2,9 +2,13 @@
 import enum
 import uuid
 from datetime import datetime, timezone
+from typing import TYPE_CHECKING
 from sqlalchemy import String, Float, Enum as SQLEnum, ForeignKey, DateTime, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.models.base import Base
+
+if TYPE_CHECKING:
+    from app.models.user import User
 
 class OrderStatus(str, enum.Enum):
     pending = "pending"
@@ -27,6 +31,9 @@ class Order(Base):
     sender_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     # driver_id is initially null until a driver accepts the order
     driver_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+
+    sender: Mapped["User"] = relationship("User", foreign_keys=[sender_id], lazy="raise")
+    driver: Mapped["User | None"] = relationship("User", foreign_keys=[driver_id], lazy="raise")
 
     # Logistics Data
     pickup_address: Mapped[str] = mapped_column(Text, nullable=False)
